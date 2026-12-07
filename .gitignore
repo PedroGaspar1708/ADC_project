@@ -1,5 +1,4 @@
 # Dados e ficheiros de redes
-data/
 *.csv
 *.json
 *.graphml
