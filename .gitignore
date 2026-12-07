@@ -1,0 +1,21 @@
+# Dados e ficheiros de redes
+data/
+*.csv
+*.json
+*.graphml
+*.gexf
+*.gml
+*.pkl
+
+# Python e ambientes virtuais
+__pycache__/
+*.py[cod]
+adc_env/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Sistema e editor
+.vscode/
+.idea/
+.DS_Store
