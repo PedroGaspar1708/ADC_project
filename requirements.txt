@@ -2,7 +2,3 @@ networkx
 numpy
 pandas
 matplotlib
-urllib
-gzip
-shutil
-collections
