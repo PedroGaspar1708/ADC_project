@@ -3,3 +3,7 @@ numpy
 pandas
 matplotlib
 scipy
+igraph
+infomap
+leidenalg
+scikit-learn
