@@ -31,7 +31,7 @@ class Simulation:
 
         self._states = []
         self._value_index = {}
-        self._cmap = plt.cm.get_cmap("tab10")
+        self._cmap = mpl.colormaps["tab10"]
 
         self._initialize()
         self._pos = nx.layout.spring_layout(self.G) if compute_layout else None
@@ -178,6 +178,16 @@ def make_predecessor_ic_transition(p=0.1, rng=None):
     return _transition
 
 
+def has_potential_spread(G, state):
+    """Return True if at least one active node has an inactive successor."""
+    for u, s in state.items():
+        if s == "active":
+            for v in G.successors(u):
+                if state.get(v) == "inactive":
+                    return True
+    return False
+
+
 def select_seeds(
     G,
     strategy=None,
@@ -239,6 +249,7 @@ def run_single_spread(G, seeds, p=0.1, max_steps=50, rng=None, dept_attr="dept")
 
     iterations_to_stop = 0
     effective_steps = 0
+    stop_reason = "max_steps_reached"
 
     for _ in range(max_steps):
         prev = sim.state(-1).copy()
@@ -246,9 +257,12 @@ def run_single_spread(G, seeds, p=0.1, max_steps=50, rng=None, dept_attr="dept")
         curr = sim.state(-1)
         iterations_to_stop += 1
 
-        if curr == prev:
+        if curr != prev:
+            effective_steps += 1
+
+        if not has_potential_spread(G, curr):
+            stop_reason = "no_potential_spread"
             break
-        effective_steps += 1
 
     final_state = sim.state(-1)
     active_nodes = [n for n, st in final_state.items() if st == "active"]
@@ -265,5 +279,6 @@ def run_single_spread(G, seeds, p=0.1, max_steps=50, rng=None, dept_attr="dept")
         "iterations_to_stop": iterations_to_stop,
         "effective_steps": effective_steps,
         "steps_run": sim.steps,
+        "stop_reason": stop_reason,
         "sim": sim,
     }
