@@ -212,16 +212,6 @@ def select_seeds(
         )
         return ranked[:k]
 
-    if strategy == "pagerank":
-        pr = nx.pagerank(G)
-        ranked = sorted(G.nodes(), key=lambda n: pr[n], reverse=True)
-        return ranked[:k]
-
-    if strategy == "betweenness":
-        bc = nx.betweenness_centrality(G)
-        ranked = sorted(G.nodes(), key=lambda n: bc[n], reverse=True)
-        return ranked[:k]
-
     if strategy == "random":
         nodes = list(G.nodes())
         return rand.sample(nodes, k=min(k, len(nodes)))
@@ -234,7 +224,7 @@ def select_seeds(
 
     raise ValueError(
         "Provide either `seed_ids` or a valid `strategy` "
-        "('out_degree', 'pagerank', 'betweenness', 'random', 'dept')."
+        "('out_degree', 'random', 'dept')."
     )
 
 
